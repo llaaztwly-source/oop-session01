@@ -36,19 +36,19 @@ namespace Task5
             {
                 Console.WriteLine($"Enter Shipment: {i+1} Data");
                 Console.Write("Tracking Code: ");
-                string trackingcode=Console.ReadLine();
+                string trackingcode=Console.ReadLine()??"";
                 Console.Write("Description: ");
-                string description = Console.ReadLine();
+                string description = Console.ReadLine() ?? "";
                 Console.Write("Weight: ");
-                double weight = double.Parse(Console.ReadLine());
+                double weight = double.Parse(Console.ReadLine() ?? "1");
                 Console.Write("Delivery Fee: ");
-                int deliveryFee = int.Parse(Console.ReadLine());
+                int deliveryFee = int.Parse(Console.ReadLine() ?? "50");
                 Console.Write("City: ");
-                string city = Console.ReadLine();
+                string city = Console.ReadLine() ?? "";
                 Console.Write("Street: ");
-                string street = Console.ReadLine();
+                string street = Console.ReadLine() ?? "";
                 Console.Write("Building Number: ");
-                int buildingNumber = int.Parse(Console.ReadLine());
+                int buildingNumber = int.Parse(Console.ReadLine() ?? "0");
                 Console.WriteLine();
                 DeliveryAddress address = new DeliveryAddress(city, street, buildingNumber);
                 Shipment newShipment = new Shipment(trackingcode, description, weight, deliveryFee, address);
@@ -70,10 +70,29 @@ namespace Task5
                     Console.WriteLine($"Estimated Cost: {s.EstimatedCost} EGP\n");
                 }
                 Console.Write("Enter a tracking code to search: ");
-
-
-
+                string searchcode = Console.ReadLine() ?? "";
+                bool isFound = false;
+                for (int j = 0; j < shipment.Length; j++)
+                {
+                    if (shipment[j].trackingCode == searchcode)
+                    {
+                     isFound = true;
+                        Console.WriteLine($"Shipment Found:{shipment[j].trackingCode} - {shipment[j].description}");
+                        break;
+                    }
+                    if(!isFound)
+                    {
+                        Console.WriteLine("Shipment is not found");
+                    }
+                }
             }
+            Console.WriteLine("--- Struct Copy Test ---");
+            DeliveryAddress Originaladdress = new DeliveryAddress("Cairo", "Tahrir Street", 15);
+            DeliveryAddress Copyaddress = Originaladdress;
+            Copyaddress.BuildingNumber = 20;
+            Copyaddress.City = "Makram Ebied Street";
+            Console.WriteLine($"Original Address: {Originaladdress.GetFullAddress()}");
+            Console.WriteLine($"Copy Address: {Copyaddress.GetFullAddress()}");
 
             #endregion
 
