@@ -81,7 +81,7 @@ namespace Task5
             }
             if (!isFound)
             {
-                Console.WriteLine("Shipment not found.\n");
+                Console.WriteLine("Shipment not found."); 
             } 
             Console.WriteLine("--- Struct Copy Test ---");
             DeliveryAddress Originaladdress = new DeliveryAddress("Cairo", "Tahrir Street", 15);
