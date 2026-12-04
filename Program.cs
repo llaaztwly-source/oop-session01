@@ -1,5 +1,4 @@
 ﻿using System.Diagnostics.Metrics;
-
 namespace Task5
 {
     internal class Program
@@ -54,7 +53,7 @@ namespace Task5
                 {
                     shipment[counter] = newShipment;
                     counter++;
-                    Console.WriteLine("Shipment added successfully.\n");
+                    Console.WriteLine("Shipment added successfully.");
                 }
             }
             Console.WriteLine("--- All Shipments ---");
