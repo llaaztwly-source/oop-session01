@@ -93,7 +93,7 @@ namespace Task5
             Copyaddress.City = "Makram Ebied Street";
             Console.WriteLine($"Original Address: {Originaladdress.GetFullAddress()}");
             Console.WriteLine($"Copy Address: {Copyaddress.GetFullAddress()}");
-
+             
             #endregion
 
 
