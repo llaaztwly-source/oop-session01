@@ -27,16 +27,14 @@ namespace Task5
             //Console.WriteLine(d1.GetFullAddress());
             //Console.WriteLine(d2.GetFullAddress());
             #endregion
-
-
             #region Q4
             int counter = 0;
             Shipment[] shipment = new Shipment[3];
             for (int i = 0; i < 3; i++)
             {
-                Console.WriteLine($"Enter Shipment: {i+1} Data");
+                Console.WriteLine($"Enter Shipment {i + 1} Data");
                 Console.Write("Tracking Code: ");
-                string trackingcode=Console.ReadLine()??"";
+                string trackingcode = Console.ReadLine() ?? "";
                 Console.Write("Description: ");
                 string description = Console.ReadLine() ?? "";
                 Console.Write("Weight: ");
@@ -56,49 +54,44 @@ namespace Task5
                 {
                     shipment[counter] = newShipment;
                     counter++;
-                    Console.WriteLine("Shipment added successfully.");
-                }
-                Console.WriteLine("--- All Shipments ---");
-                for (int j = 0; j < counter; j++)
-                {
-                    Shipment s = shipment[j];
-                    Console.WriteLine($"Tracking Code: {s.trackingCode}");
-                    Console.WriteLine($"Description: {s.description}");
-                    Console.WriteLine($"Weight: {s.weight} KG");
-                    Console.WriteLine($"Delivery Fee: {s.deliveryFee} EGP");
-                    Console.WriteLine($"Destination: {s.Destination.GetFullAddress()}");
-                    Console.WriteLine($"Estimated Cost: {s.EstimatedCost} EGP\n");
-                }
-                Console.Write("Enter a tracking code to search: ");
-                string searchcode = Console.ReadLine() ?? "";
-                bool isFound = false;
-                for (int j = 0; j < shipment.Length; j++)
-                {
-                    if (shipment[j].trackingCode == searchcode)
-                    {
-                     isFound = true;
-                        Console.WriteLine($"Shipment Found:{shipment[j].trackingCode} - {shipment[j].description}");
-                        break;
-                    }
-                    if(!isFound)
-                    {
-                        Console.WriteLine("Shipment is not found");
-                    }
+                    Console.WriteLine("Shipment added successfully.\n");
                 }
             }
+            Console.WriteLine("--- All Shipments ---");
+            for (int j = 0; j < counter; j++)
+            {
+                Shipment s = shipment[j];
+                Console.WriteLine($"Tracking Code: {s.trackingCode}");
+                Console.WriteLine($"Description: {s.description}");
+                Console.WriteLine($"Weight: {s.weight} KG");
+                Console.WriteLine($"Delivery Fee: {s.deliveryFee} EGP");
+                Console.WriteLine($"Destination: {s.Destination.GetFullAddress()}");
+                Console.WriteLine($"Estimated Cost: {s.EstimatedCost} EGP\n");
+            }
+            Console.Write("Enter a tracking code to search: ");
+            string searchcode = Console.ReadLine() ?? "";
+            bool isFound = false;
+            for (int j = 0; j < counter; j++)
+            {
+                if (shipment[j].trackingCode == searchcode)
+                {
+                    isFound = true;
+                    Console.WriteLine($"Shipment Found: {shipment[j].trackingCode} - {shipment[j].description}");
+                    break;
+                }
+            }
+            if (!isFound)
+            {
+                Console.WriteLine("Shipment not found.\n");
+            } 
             Console.WriteLine("--- Struct Copy Test ---");
             DeliveryAddress Originaladdress = new DeliveryAddress("Cairo", "Tahrir Street", 15);
             DeliveryAddress Copyaddress = Originaladdress;
             Copyaddress.BuildingNumber = 20;
-            Copyaddress.City = "Makram Ebied Street";
+            Copyaddress.Street = "Makram Ebeid Street";
             Console.WriteLine($"Original Address: {Originaladdress.GetFullAddress()}");
             Console.WriteLine($"Copy Address: {Copyaddress.GetFullAddress()}");
-             
             #endregion
-
-
-
-
         }
     }
 }
